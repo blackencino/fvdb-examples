@@ -1,0 +1,13 @@
+{
+  "title": "Resident sparse volumes in Warp \u00b7 R9 \u00b7 d8374d0cce \u00b7 2026-12-04 13:31 UTC",
+  "git": "d8374d0cce42511b77a0dc31c18232914ffb60e1",
+  "utc": "2026-12-04 13:31 UTC",
+  "sheets": 53,
+  "scorecard_rows": 49,
+  "speed_rows_with_warp_lead": 25,
+  "posed_cases": 240,
+  "ranks_verified": [
+    "hash",
+    "tree"
+  ]
+}
