@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warp-spvol"
+version = "0.1.0"
+description = "Composable sparse single-grid volumes for NVIDIA Warp"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["warp-lang>=1.20.0,<1.21", "numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.15,<0.16", "asv>=0.6,<0.7", "build>=1"]
+mesh-io = ["trimesh>=4,<5"]
+
+[tool.setuptools.packages.find]
+include = ["warp_spvol*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "I", "F", "W", "B", "S101", "C4", "NPY", "PLC", "PLE", "PLW", "UP", "RUF", "D200", "D205", "D400", "D401", "D403"]
+ignore = ["E501", "E741", "F403", "F405", "F811", "E721", "PLW0603", "UP018", "RUF046", "PLW1641"]
+
+[tool.ruff.lint.per-file-ignores]
+"!tests/**.py" = ["D200", "D205", "D400", "D401", "D403"]
+"__init__.py" = ["F401", "PLC0414"]
+"tests/**.py" = ["S101", "F841"]
+"benchmarks/**.py" = ["RUF012"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

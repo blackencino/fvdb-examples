@@ -1,0 +1,4 @@
+include README.md LICENSE asv.conf.json
+recursive-include docs *.md
+recursive-include benchmarks *.py
+recursive-include tests *.py

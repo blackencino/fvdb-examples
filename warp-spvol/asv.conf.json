@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "project": "warp-spvol",
+  "repo": "..",
+  "repo_subdir": "warp-spvol",
+  "branches": ["HEAD"],
+  "benchmark_dir": "benchmarks",
+  "environment_type": "existing",
+  "results_dir": ".asv/results",
+  "html_dir": ".asv/html"
+}
