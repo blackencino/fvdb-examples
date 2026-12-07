@@ -1,0 +1,196 @@
+{
+  "model": "Stanford Armadillo",
+  "n": 1024,
+  "source": "https://graphics.stanford.edu/data/3Dscanrep/",
+  "inputs": {
+    "scans/armadillo-mesh.npz": "6cededc82dd424e0d639c6b0ff6ba9e2e44272cfb7e5087d91fc42fe93a4b452",
+    "scans/armadillo-1024.npz": "b8c5e5b5d8822b5f05534b3267df9cc0c73f7386c838e4a546bd8efc67226bdb",
+    "scans/surfaces/armadillo-1024.npz": "8f32616f9e452af3cba13e277082743921715288b83666a6f7b331dac481a43e",
+    "results/armadillo-1024-surface.json": "804fb60b3882ec69e7842e2120586d2c1644dda9bbd7191d5f996092860bf176"
+  },
+  "field_builder": "examples/warp_vdb_study/scan_inputs.py:device_field",
+  "surface_builder": "examples/warp_vdb_study/scan_surface.py:run (Warp leaf-hash output saved)",
+  "camera_azimuth_elevation_deg": [
+    164,
+    6
+  ],
+  "signed_truncation_voxels": [
+    -6,
+    6
+  ],
+  "section": "Perspective-independent oblique world plane; trilinear interpolation of stored signed distances. Ochre inside, turquoise bounded exterior, cream zero contour. Undrawn positive region is +6 voxels. Cutaway context is the extracted zero surface.",
+  "input_mesh": {
+    "model": "armadillo",
+    "source": "https://graphics.stanford.edu/pub/3Dscanrep/armadillo/Armadillo.ply.gz",
+    "page": "https://graphics.stanford.edu/data/3Dscanrep/",
+    "archive_sha256": "8b9b56cc36e66d54429b1e1e75bd89e833645bfe0dc7c1afd1205877a7356a3f",
+    "source_ply_sha256": "483563fca686b66168e1e45339c50e71a5dc8a526a04a545a16b9237d5eaa023",
+    "member": "Armadillo.ply",
+    "input_vertices": 172974,
+    "referenced_vertices": 172974,
+    "source_faces": 345944,
+    "boundary_edges": 0,
+    "boundary_loop_lengths": [],
+    "cap_faces": 0,
+    "cap_area_fraction": 0.0,
+    "closed_volume": 0.03516393319037536,
+    "source_unit_center": [
+      5.7220458984375e-06,
+      21.41944122314453,
+      -0.000255584716796875
+    ],
+    "normalized_scale": 0.005286740917346675,
+    "original_bounds": [
+      [
+        -63.5001220703125,
+        -54.241539001464844,
+        -57.714515686035156
+      ],
+      [
+        63.5001335144043,
+        97.0804214477539,
+        57.71400451660156
+      ]
+    ],
+    "oriented_edge_check": true
+  },
+  "field": {
+    "model": "armadillo",
+    "n": 1024,
+    "leaf_count": 52284,
+    "slots": 26769408,
+    "bytes": 116093648,
+    "gpu_stage": {
+      "mesh_build_ms": 2.649312000357895,
+      "classify_ms": 1.411360999554745,
+      "raster_ms": 51.587644000392174
+    },
+    "validation": {
+      "sample_count": 144,
+      "near_sample_count": 80,
+      "far_fallback_samples": 32,
+      "signed_max_abs_voxels": 2.1644653441232897e-05,
+      "wrong_signs": 0
+    }
+  },
+  "extraction": {
+    "model": "armadillo",
+    "n": 1024,
+    "leaves": 52284,
+    "slots": 26769408,
+    "wall_ms": {
+      "tree": [
+        15.499851000640774,
+        15.14937599949917,
+        14.779588999772386,
+        14.558486999703746,
+        15.722494999863557,
+        13.683341000614746,
+        13.326907000191568
+      ],
+      "hash": [
+        15.730045999589493,
+        14.708824000081222,
+        15.113768000446726,
+        15.649384000425925,
+        15.05079399976239,
+        14.70000599965715,
+        13.694426999791176
+      ],
+      "fvdb": [
+        15.162806000262208,
+        16.40528100051597,
+        15.52636100041127,
+        15.085577000718331,
+        15.098784999281634,
+        14.723227000104089,
+        15.90926200060494
+      ],
+      "nano": [
+        15.430747999744199,
+        15.268008000020927,
+        13.89712799937115,
+        16.397313999732432,
+        15.447574000063469,
+        14.50674900024751,
+        15.067246000398882
+      ]
+    },
+    "checks": {
+      "hash": {
+        "vertices": 1661610,
+        "triangles": 3323216,
+        "same_edges": true,
+        "same_oriented_faces": true,
+        "max_position_difference_vox": 0.0
+      },
+      "tree": {
+        "vertices": 1661610,
+        "triangles": 3323216,
+        "same_edges": true,
+        "same_oriented_faces": true,
+        "max_position_difference_vox": 0.0
+      },
+      "nano": {
+        "vertices": 1661610,
+        "triangles": 3323216,
+        "same_edges": true,
+        "same_oriented_faces": true,
+        "max_position_difference_vox": 0.0
+      },
+      "fvdb": {
+        "vertices": 1661610,
+        "triangles": 3323216,
+        "same_edges": true,
+        "same_oriented_faces": true,
+        "max_position_difference_vox": 3.0517578125e-05
+      }
+    },
+    "source_to_reconstruction": {
+      "samples": 200000,
+      "area_vox2": 1117457.0315680478,
+      "rms_vox": 0.019604776054620743,
+      "p50_vox": 0.005246708169579506,
+      "p95_vox": 0.04142836853861809,
+      "p99_vox": 0.07675044238567352,
+      "sample_max_vox": 0.317726731300354,
+      "normal_median_deg": 1.4231281280517578,
+      "normal_p95_deg": 8.79719066619873,
+      "fraction_gt_one_voxel": 0.0
+    },
+    "reconstruction_to_original": {
+      "samples": 200000,
+      "area_vox2": 1114541.363994591,
+      "rms_vox": 0.019211938604712486,
+      "p50_vox": 0.005256985779851675,
+      "p95_vox": 0.0412418432533741,
+      "p99_vox": 0.07451760023832321,
+      "sample_max_vox": 0.3236192464828491,
+      "normal_median_deg": 1.4223029613494873,
+      "normal_p95_deg": 8.759750366210938,
+      "fraction_gt_one_voxel": 0.0
+    }
+  },
+  "figure_outputs": {
+    "armadillo-source.png": "2a4dc72bb663c0b6c23905a25561dd41d419ffe9b8b132f95719aa483748ab49",
+    "armadillo-field.png": "f53c203cf88088e2de7311a9880f618d62bc5502149f9d68edb575535093c1e5",
+    "armadillo-surface.png": "66afda3a621c27135c02ebf3b6e4f140119adb341f56bd2134afd380ffacc559",
+    "armadillo-field-detail.png": "fa42d9b1325d509eeb18862441ebaf0e790c75a91f3ff9131ec03c441e75943e"
+  },
+  "field_inset": {
+    "source_figure": "armadillo-field.png",
+    "magnification": 6,
+    "center_pixel_xy": [
+      510,
+      399
+    ],
+    "signed_distance_levels_voxels": [
+      -4,
+      -2,
+      0,
+      2,
+      4
+    ],
+    "note": "Plane recomputed at inset resolution with trilinear sampling of the archived sparse signed field; both signed backgrounds saturate at \u00b16 voxels."
+  }
+}

@@ -1,10 +1,10 @@
 {
-  "title": "Resident sparse volumes in Warp \u00b7 fVDB 0.7.0 \u00b7 R10 \u00b7 7fe7582c92 \u00b7 2026-12-07 01:26 UTC",
-  "revision": "R10",
+  "title": "Resident sparse volumes in Warp \u00b7 Comparative brief R11 \u00b7 2026-12-07 22:29 UTC",
+  "revision": "R11",
   "git": "7fe7582c9241db0b8ff675f146855a6d7262ad0b",
   "examples_git": "d0ba7c7e62e75e1136a495c79fe8ee066e29ff82",
-  "utc": "2026-12-07 01:26 UTC",
-  "sheets": 51,
+  "utc": "2026-12-07 22:29 UTC",
+  "sheets": 2,
   "fvdb": "0.7.0",
   "fvdb_git": "540a8d83b8685bf9827779d72a33a361767b5ed5",
   "morphology_cases": 60,
@@ -15,5 +15,13 @@
     "Native": 56,
     "Warp": 61,
     "Within 5%": 4
-  }
+  },
+  "full_revision": "R10",
+  "full_sheets": 51,
+  "brief_pdf": "brief.pdf",
+  "full_html": "full-report.html",
+  "full_pdf": "utility-review.pdf",
+  "figures": "brief-figures/armadillo.json",
+  "measurements_pages_commit": "df1a852ad6d005905fafa94fdcffc63e3ccedaf7",
+  "brief_feature_git": "08b384d120afa750f5450fd59dca50535b0c9e65"
 }
