@@ -14,10 +14,10 @@ import warp_spvol as sv
 
 
 class ActiveMorphology:
-    params = (["tree", "hash", "fvdb"], ["dilate", "erode"], [6, 18, 26])
-    param_names = ["implementation", "operation", "neighbors"]
+    params = (["tree", "hash", "fvdb"], ["dilate", "erode"], [6, 18, 26], [1, 2])
+    param_names = ["implementation", "operation", "neighbors", "radius"]
 
-    def setup(self, implementation, operation, neighbors):
+    def setup(self, implementation, operation, neighbors, radius):
         if implementation == "fvdb" and (operation != "dilate" or neighbors != 26):
             raise NotImplementedError("fVDB exposes 26-connected topology dilation")
         self.device = wp.get_device(os.environ.get("SPVOL_DEVICE") or None)
@@ -41,24 +41,28 @@ class ActiveMorphology:
 
         expected = field.copy()
         order = {6: 1, 18: 2, 26: 3}[neighbors]
-        for d in itertools.product(range(-1, 2), repeat=3):
-            if sum(map(abs, d)) <= order:
-                shifted = np.roll(field, d, axis=(0, 1, 2))
+        stencil = [d for d in itertools.product(range(-1, 2), repeat=3) if sum(map(abs, d)) <= order]
+        # The zero exterior is wider than the largest tested radius, so wrapping cannot reach the shell.
+        for _ in range(radius):
+            source = expected
+            expected = source.copy()
+            for d in stencil:
+                shifted = np.roll(source, d, axis=(0, 1, 2))
                 if operation == "dilate":
                     expected |= shifted
                 else:
                     expected &= shifted
-        result = self._apply(implementation, operation, neighbors)
+        result = self._apply(implementation, operation, neighbors, radius)
         actual = result.ijk.cpu().numpy() if implementation == "fvdb" else sv.active_voxels(result).numpy()
         np.testing.assert_array_equal(actual[np.lexsort(actual.T[::-1])], coords[expected])
         wp.synchronize_device(self.device)
 
-    def _apply(self, implementation, operation, neighbors):
+    def _apply(self, implementation, operation, neighbors, radius):
         if implementation == "fvdb":
-            return self.grid.dilated_grid(1)
+            return self.grid.dilated_grid(radius)
         func = sv.dilate_topology if operation == "dilate" else sv.erode_topology
-        return func(self.grid, neighbors=neighbors)
+        return func(self.grid, radius=radius, neighbors=neighbors)
 
-    def time_edit(self, implementation, operation, neighbors):
-        self._apply(implementation, operation, neighbors)
+    def time_edit(self, implementation, operation, neighbors, radius):
+        self._apply(implementation, operation, neighbors, radius)
         wp.synchronize_device(self.device)

@@ -9,6 +9,7 @@ import numpy as np
 import warp as wp
 
 import warp_spvol as sv
+from warp_spvol._src import active_morphology
 
 
 def _stencil(neighbors):
@@ -88,6 +89,23 @@ class TestActiveMorphology(unittest.TestCase):
                         sv.dilate_topology(corner, radius, neighbors)
                 with self.assertRaisesRegex(ValueError, "footprint exceeds"):
                     sv.dilate_topology(corner, 2**40, 6)
+
+    def test_frontier_keys_scale_with_touched_leaves(self):
+        # Two disjoint full blocks have 1,024 active voxels but emit one key per
+        # touched leaf. An interior seed needs no candidate allocation at all.
+        for device in wp.get_devices():
+            coords = wp.array([[-20, 0, 0], [20, 0, 0]], wp.vec3i, device=device)
+            grid = sv.build_blocks(coords, "hash")
+            interior = sv.build_from_voxels(wp.array([[3, 3, 3]], wp.vec3i, device=device), "hash")
+            for neighbors, count in ((6, 896), (18, 992), (26, 1000)):
+                with patch.object(active_morphology, "_unique_keys", wraps=active_morphology._unique_keys) as collect:
+                    dilated = sv.dilate_topology(grid, neighbors=neighbors)
+                    collect.assert_called_once()
+                    self.assertEqual(len(collect.call_args.args[0]), 2 * (neighbors + 1))
+                    self.assertEqual(dilated.active_count, 2 * count)
+                    collect.reset_mock()
+                    self.assertEqual(sv.dilate_topology(interior, neighbors=neighbors).active_count, neighbors + 1)
+                    collect.assert_not_called()
 
     def test_single_and_disconnected_allocated_leaves(self):
         for device in wp.get_devices():

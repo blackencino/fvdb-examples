@@ -2,6 +2,8 @@
 
 The measured workloads start with resident arrays in voxel coordinates. The independent package ships deterministic synthetic fixtures. Detailed scans are optional. This checkout has no dependency on a study checkout, compiled fVDB extension, PyTorch, or hosted dataset to run its default tests.
 
+The online report identifies the comparator and revision for each workload. Its fVDB baseline is 0.7.0. [Read the report and total scorecard](https://blackencino.github.io/fvdb-examples/warp-spvol/)
+
 | Question | Evidence in this repository |
 | --- | --- |
 | Do the layouts map signed coordinates, masks, and inactive voxels consistently? | Grid tests exercise boundaries between all tree levels, repeated coordinates, empty construction and compact ranks. |
@@ -36,7 +38,7 @@ Portable payload tests cover fixed-point packing at 4, 8 and 16 bits per leaf an
 
 ## Timing
 
-ASV times completed work by synchronizing the selected Warp device inside the timing method. Kernel compilation and preparation of resident inputs are in setup. Some entry points allocate and synchronize internally to return exactly sized arrays. Those costs are part of their end-to-end timings. Different benchmark families have different scopes, units and sample counts. The original report's charts describe its original implementation and hardware. New timings should be identified by this repository's commit, Warp version, device, and ASV benchmark parameters.
+ASV times completed work by synchronizing the selected Warp device inside the timing method. Kernel compilation and preparation of resident inputs are in setup. Some entry points allocate and synchronize internally to return exactly sized arrays. Those costs are part of their end-to-end timings. Different benchmark families have different scopes, units and sample counts. Record this repository's commit, Warp version, device, benchmark parameters and the exact fVDB or direct NanoVDB revision for new timings.
 
 ## Upstream conventions
 
@@ -44,7 +46,7 @@ Public functions and device structs are explicitly re-exported from a private im
 
 The optional `SurfaceExtraction` benchmark exercises the installed fVDB marching-cubes operator on a procedurally sampled sphere. Inputs are reordered to fVDB's own voxel order during setup. Each implementation checks vertex positions by source edge, oriented triangle connectivity and radial error. Run it from an environment that already provides fVDB and its compatible PyTorch build.
 
-The optional `UniformDualContour` benchmark compares fVDB 0.7's full-detail Hermite/QEF extraction with both Warp layouts on a procedural plane crossing signed leaf boundaries. Run the self-contained CUDA control from the repository root to check all positions, normals and oriented triangles.
+The optional `UniformDualContour` benchmark compares fVDB 0.7.0's full-detail Hermite/QEF extraction with both Warp layouts on a procedural plane crossing signed leaf boundaries. Run the self-contained CUDA control from the repository root to check all positions, normals and oriented triangles.
 
 ```sh
 python -m unittest -v benchmarks.test_meshing_control.TestMaskedMeshingControl.test_uniform_dual_contour
@@ -71,7 +73,7 @@ This uses the uncapped input and extracts an offset surface around it. For the s
 
 `connected_components` labels foreground regions through shared voxel faces. Both directories use the same joining and label-compaction kernels. `dual_contour` places a vertex by fitting tangent planes in each participating cell. Finite differences in the unit suite check how a positional loss changes the source scalar samples.
 
-For arrays in compact voxel-rank order, `warp_spvol.redistance` implements the fVDB 0.6.0 Peng/Godunov stages. `warp_spvol.subcell_redistance` adds the fVDB 0.7.0 interface anchor at each strict face crossing. Both accept Euler, Heun and third-order SSP steps. `warp_spvol.laplacian_smooth` applies a mean or Taubin pair to scalar or multichannel rows with zero-flux or signed boundaries. `warp_spvol.taubin_smooth` applies the signed-boundary pair to compact scalar samples. The example composes these operators on a noisy sphere.
+For arrays in compact voxel-rank order, `warp_spvol.subcell_redistance` applies the fVDB 0.7.0 interface anchor at each strict face crossing. `warp_spvol.redistance` supplies the Peng/Godunov update with frozen signs. Both accept Euler, Heun and third-order SSP steps. `warp_spvol.laplacian_smooth` applies a mean or Taubin pair to scalar or multichannel rows with zero-flux or signed boundaries. `warp_spvol.taubin_smooth` applies the signed-boundary pair to compact scalar samples. The example composes these operators on a noisy sphere.
 
 ```sh
 python -m unittest tests.test_components tests.test_dual_contour tests.test_subcell_redistance tests.test_taubin_smoothing
@@ -84,7 +86,7 @@ SPVOL_DEVICE=cuda:0 asv run --bench 'ConnectedComponents|DualContour|VoxelTaubin
 `dual_grid` labels each geometric corner by its position plus half a voxel on
 each axis, in the source's voxel coordinates. Both border modes use this same
 label. For repeated duals, shift the external origin by minus half the voxel
-spacing each time. fVDB 0.6 labels an interior corner by the lowest of its
+spacing each time. fVDB 0.7.0 labels an interior corner by the lowest of its
 eight incident voxel centers, one index lower on each axis, and alternates the
 stored primal and dual origins on successive calls. The `DualGeometry`
 benchmark accounts for this indexing convention and compares the complete sets.
@@ -94,7 +96,7 @@ Its wireframe control checks every corner and all twelve edges per cell.
 - Topology and index maps are fixed within a differentiation pass. `mesh_point_distances` differentiates a closest-triangle observation. Mesh-to-field construction makes discrete topology and sign decisions and performs host readbacks. Passing trainable mesh vertices to either distance builder records a closest-triangle witness per active site and propagates sample losses back to the mesh. Optional scan tests compare a spatially varying deformation to fresh voxelizations. Its returned UDF payload can also be trained independently.
 - Grid leaf slots and ordinary active ranks use signed 32-bit addresses. The paged mesh-to-UDF path uses 64-bit ranks and ordinary 2D Warp arrays. Compact meshes use a dense temporary leaf directory. For widely separated components, the builder can sort candidates from each triangle's expanded leaf bounds. This keeps empty space between components out of the allocation. Sort scratch supports up to 1,073,741,823 proposals, including duplicates. Mesh-to-SDF still uses bounded storage for interior sign classification.
 - Surface extraction, topology construction and ray path building allocate exactly sized outputs from device counts. The fusion benchmark captures a resident sampling/transfer pipeline after allocation. Whole-program graph capture is workload dependent.
-- Erosion, dilation, and CSG operate on an explicit destination domain. Retain enough destination blocks for features moving outside the input band. Volume-preserving curvature flow is a discrete approximation in voxel units, with tests for the constrained update, its adjoint and a closed-surface checkpoint.
+- Binary dilation allocates touched neighbor leaves and erosion removes empty leaves. Scalar erosion, scalar dilation and CSG operate on destination blocks. Supply enough destination blocks for features moving outside the input band. Volume-preserving curvature flow is a discrete approximation in voxel units, with tests for the constrained update, its adjoint and a closed-surface checkpoint.
 - The default suite covers the portable synthetic problems. The optional lanes replay the original scan data and use external native controls. Hardware-specific presentation figures, timing histories and media from the original report remain in the study archive.
 
 The data-backed editing tests compare both storage layouts against the saved, transformed Bunny/Armadillo difference, box morphology and eight-step constrained-flow fields. `ScanEditing` times box opening, spherical dilation and constrained flow on each of the four detailed 256-resolution scans. The original frozen outputs used for field conversion and editing are separate from the publicly downloadable source meshes.

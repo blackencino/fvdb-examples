@@ -102,30 +102,49 @@ def _row(grid: Grid, i: int, x: int, y: int):
     return (w >> wp.uint32((y & 3) * 8)) & wp.uint32(255)
 
 
+@wp.func
+def _z_neighbors(grid: Grid, ids: wp.array2d[int], leaf: int, k: int, w: int, center: wp.uint32, flip: wp.uint32):
+    # A word has four independent rows of eight z bits. Only their end bits cross leaves.
+    lo = _word(grid, ids[leaf, k - 1], w) ^ flip
+    hi = _word(grid, ids[leaf, k + 1], w) ^ flip
+    low_bits = wp.uint32(0x01010101)
+    high_bits = low_bits << wp.uint32(7)
+    left = ((center << wp.uint32(1)) & ~low_bits) | ((lo >> wp.uint32(7)) & low_bits)
+    right = ((center >> wp.uint32(1)) & ~high_bits) | ((hi << wp.uint32(7)) & high_bits)
+    return center | left | right
+
+
 @wp.kernel(enable_backward=False)
-def _stencil(grid: Grid, neighbors: wp.array2d[int], axes: int, dilate: bool, out: wp.array[wp.uint32]):
+def _stencil(grid: Grid, ids: wp.array2d[int], axes: int, dilate: bool, out: wp.array[wp.uint32]):
     word = wp.tid()
     leaf = word >> 4
-    packed = wp.uint32(0)
-    for j in range(4):
-        row = wp.where(dilate, wp.uint32(0), wp.uint32(255))
-        for dx in range(-1, 2):
-            for dy in range(-1, 2):
-                xy = wp.abs(dx) + wp.abs(dy)
-                if xy <= axes:
-                    x = ((word >> 1) & 7) + dx
-                    y = (word & 1) * 4 + j + dy
-                    k = 9 * ((x >> 3) + 1) + 3 * ((y >> 3) + 1) + 1
-                    value = _row(grid, neighbors[leaf, k], x, y)
-                    if xy < axes:
-                        lo = _row(grid, neighbors[leaf, k - 1], x, y)
-                        hi = _row(grid, neighbors[leaf, k + 1], x, y)
-                        left = (value << wp.uint32(1)) | (lo >> wp.uint32(7))
-                        right = (value >> wp.uint32(1)) | ((hi & wp.uint32(1)) << wp.uint32(7))
-                        value = wp.where(dilate, value | left | right, value & left & right)
-                    row = wp.where(dilate, row | value, row & value)
-        packed |= (row & wp.uint32(255)) << wp.uint32(8 * j)
-    out[word] = packed
+    half = word & 1  # y rows 0..3 or 4..7
+    # Erosion is complemented dilation of the complement, including absent source leaves.
+    flip = wp.where(dilate, wp.uint32(0), ~wp.uint32(0))
+    result = wp.uint32(0)
+    for dx in range(-1, 2):
+        x = ((word >> 1) & 7) + dx
+        w = 2 * (x & 7) + half
+        k = 9 * ((x >> 3) + 1) + 4  # (source x leaf offset, 0, 0)
+        center = _word(grid, ids[leaf, k], w) ^ flip
+        remaining = axes - wp.abs(dx)
+        plane = center
+        if remaining > 0:
+            plane = _z_neighbors(grid, ids, leaf, k, w, center, flip)
+            # Shift by one y row. Each carry is a full byte from the adjoining
+            # word, in this leaf or across its y face.
+            k_lo = k - 3 * (1 - half)
+            k_hi = k + 3 * half
+            lo = _word(grid, ids[leaf, k_lo], w ^ 1) ^ flip
+            hi = _word(grid, ids[leaf, k_hi], w ^ 1) ^ flip
+            if remaining >= 2:
+                center = plane
+                lo = _z_neighbors(grid, ids, leaf, k_lo, w ^ 1, lo, flip)
+                hi = _z_neighbors(grid, ids, leaf, k_hi, w ^ 1, hi, flip)
+            plane |= (center << wp.uint32(8)) | (lo >> wp.uint32(24))
+            plane |= (center >> wp.uint32(8)) | (hi << wp.uint32(24))
+        result |= plane
+    out[word] = result ^ flip
 
 
 _MAX_LEAVES = (2**31 - 1) // 512
@@ -244,6 +263,8 @@ def dilate_topology(grid: Grid, radius: int = 1, neighbors: int = 26) -> Grid:
     Six uses faces, 18 includes edges and 26 also includes corners. Iterations cross
     leaf boundaries. Outside the signed int32 coordinate lattice is inactive and
     output is clipped to that lattice. Radius zero preserves the input grid.
+    Each step filters sixteen uint32 mask words per candidate leaf and exchanges
+    boundary bits with neighboring leaves. Candidate coordinates name leaves.
     """
     return _morph(grid, radius, neighbors, True)
 

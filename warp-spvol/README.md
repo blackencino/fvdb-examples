@@ -2,6 +2,8 @@
 
 Sparse single-grid geometry and differentiable volumetric operators in Python, using NVIDIA Warp. A grid is a set of Warp arrays. Pass it into your own kernels, attach scalar values or external feature tensors, and compose lookup with the rest of your calculation.
 
+[Read the comparison report and scorecard for Warp, fVDB 0.7.0 and NanoVDB.](https://blackencino.github.io/fvdb-examples/warp-spvol/)
+
 Run the commands below from the `warp-spvol/` directory of this repository.
 
 ```sh
