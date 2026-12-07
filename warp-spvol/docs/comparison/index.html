@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- Copyright Contributors to the OpenVDB Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resident sparse volumes in Warp · Comparative brief R11 · 2026-12-07 22:29 UTC</title>
+<meta name="description" content="A visual mesh-to-field round trip and a two-page comparison of Warp, NanoVDB, and fVDB on 121 resident sparse-volume timings.">
+<meta name="theme-color" content="#faf9f4">
+<link rel="stylesheet" href="brief.css">
+<script>
+function openEvidenceSection() {
+  const archived = ["#morphology", "#mask-method", "#total", "#methods", "#listing"];
+  if (archived.includes(location.hash)) location.replace("full-report.html" + location.hash);
+}
+openEvidenceSection();
+window.addEventListener("hashchange", openEvidenceSection);
+</script>
+</head>
+<body>
+<a class="skip" href="#study">Skip to study</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="https://blackencino.github.io/fvdb-examples/">fVDB examples <span>/</span> warp-spvol</a>
+<nav aria-label="Report navigation"><a href="#wins">Where each wins</a><a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html">Full study</a><a class="pdf" href="brief.pdf">Brief PDF <span aria-hidden="true">↓</span></a></nav>
+</div></header>
+<main id="study" class="wrap">
+<section class="sheet front" aria-labelledby="round-trip">
+<div class="kicker"><span>Resident sparse volumes in Warp</span><span>R11 · 2026-12-07 22:29 UTC</span></div>
+<h1 id="round-trip">From mesh to signed field and back in Warp</h1>
+<p class="standfirst"><strong>Warp ran the tested resident geometry workloads without a custom C++ volume backend or <code>wp.Volume</code>.</strong> Warp led on occupancy queries and tomography, NanoVDB on the posed mesh-to-field builds, and fVDB on cone sampling and uniform dual contouring.</p>
+<figure class="triptych">
+<div class="panels">
+<figure><img width="900" height="1000" src="brief-figures/armadillo-source.png" alt="Full Stanford Armadillo input triangle mesh, viewed from the front with both hands extended."><figcaption><strong>Input triangle mesh</strong><span>345,944 triangles · closed surface</span></figcaption></figure>
+<figure><img width="900" height="1000" src="brief-figures/armadillo-field-detail.png" alt="The same Armadillo cut by an oblique plane. Ochre shows negative distances inside and turquoise the positive exterior band."><figcaption><strong>Sparse signed field</strong><span>52,284 leaves · ±6-voxel band</span></figcaption></figure>
+<figure><img width="900" height="1000" src="brief-figures/armadillo-surface.png" alt="Marching-cubes surface reconstructed from the sparse field, in the same pose and camera view as the input."><figcaption><strong>Extracted zero surface</strong><span>3,323,216 triangles · marching cubes</span></figcaption></figure>
+</div>
+<figcaption class="caption">Stanford Armadillo at grid resolution 1024. Warp’s built-in triangle queries supplied distances for this field. The cutaway magnifies the signed band 6×, with ochre inside and turquoise just outside. The 95th-percentile distance between input and reconstruction was <strong>under 0.042 voxel in both directions</strong>, using 200,000 area-weighted samples each way. <a href="brief-figures/armadillo.json" class="webonly">Figure data</a></figcaption>
+</figure>
+<div class="pair">
+<section><h2>Mesh → field</h2><p class="quantity"><b>2.56×</b> <span>faster with NanoVDB</span></p><p>The packaged Warp tree was timed against NanoVDB’s unsigned builder plus the study’s sign pass on 40 closed-mesh poses. The unsigned test across 80 open and closed cases gave a similar result.</p></section>
+<section><h2>Field → mesh</h2><p class="quantity"><b>14.78</b> <span>ms Warp · <strong>15.27 ms</strong> NanoVDB</span></p><p>The Armadillo timings were within 5%. Both paths ran the same marching-cubes kernels and produced identical vertices and oriented triangles. Only the sparse index lookup changed.</p></section>
+</div>
+<div class="gradient"><h2>What the gradient buys</h2><p>On the Bunny, fitting four field coefficients through marching cubes reduced the 95th-percentile distance to 8,192 held-out scan points from <strong>0.798 to 0.022 voxel</strong>. Warp Tape differentiated the crossing positions at fixed connectivity. <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/utility-review.pdf#page=32">Surface fit, p. 32</a></p></div>
+<p class="pointer">The Warp tree indexes 8³ leaves through 32³ and 16³ internal nodes. The leaf hash looks up the same leaves directly by coordinate. The full study ends with Python code for both layouts and a voxel query. <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html#listing">See the code</a></p>
+</section>
+<section class="sheet results" id="wins" aria-labelledby="win-title">
+<div class="kicker"><span>Performance on resident data</span><span>R11 · 2026-12-07 22:29 UTC</span></div>
+<h2 id="win-title">Where each approach wins</h2>
+<div class="score-panel">
+<section class="score-chart" aria-labelledby="score-timings">
+<h3 id="score-timings">Speed on selected workloads</h3>
+<p class="score-note">Each row compares the same Warp tree with the named implementation. A longer bar means a larger speed advantage. Equal steps on the axis double the speed ratio.</p>
+<div class="score-chart-head" aria-hidden="true"><span>Workload and control</span><div class="score-directions"><span>Warp faster</span><span>Native faster</span></div><span>Winner</span></div>
+<div class="score-axis-row" aria-hidden="true"><div class="score-axis"><span style="left:3.125%">8×</span><span style="left:18.75%">4×</span><span style="left:34.375%">2×</span><span style="left:50%">1×</span><span style="left:65.625%">2×</span><span style="left:81.25%">4×</span><span style="left:96.875%">8×</span></div></div>
+<ul class="score-rows" role="list">
+<li class="score-row warp">
+<div class="score-name">Project transmission along rays<small>fVDB · fresh traversal and projection</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:48.51480%"></i></div>
+<div class="score-result"><b>8.60×</b> Warp</div></li>
+<li class="score-row warp">
+<div class="score-name">Test a box for occupied voxels<small>fVDB · four scan masks</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:21.90003%"></i></div>
+<div class="score-result"><b>2.64×</b> Warp</div></li>
+<li class="score-row warp">
+<div class="score-name">Label connected components<small>NanoVDB · index grid, two grids</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:7.36186%"></i></div>
+<div class="score-result"><b>1.39×</b> Warp</div></li>
+<li class="score-row warp">
+<div class="score-name">Redistance and smooth Dragon<small>fVDB · 13.89 million active sites</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:3.49504%"></i></div>
+<div class="score-result"><b>1.17×</b> Warp</div></li>
+<li class="score-row native">
+<div class="score-name">Extract a mesh by dual contouring<small>fVDB · four scans</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:6.37881%"></i></div>
+<div class="score-result"><b>1.33×</b> fVDB</div></li>
+<li class="score-row native">
+<div class="score-name">Traverse rays and sample cones<small>fVDB · four scans</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:15.02839%"></i></div>
+<div class="score-result"><b>1.95×</b> fVDB</div></li>
+<li class="score-row native">
+<div class="score-name">Build an unsigned distance field<small>NanoVDB · 80 open and closed poses</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:21.14159%"></i></div>
+<div class="score-result"><b>2.55×</b> NanoVDB</div></li>
+<li class="score-row native">
+<div class="score-name">Build a signed distance field<small>NanoVDB + study sign pass · 40 closed poses</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:21.20796%"></i></div>
+<div class="score-result"><b>2.56×</b> NanoVDB</div></li>
+<li class="score-row native">
+<div class="score-name">Sample a field with cubic interpolation<small>NanoVDB · value grid, two scan fields</small></div>
+<div class="score-track" aria-hidden="true"><i class="score-mark" style="left:3.125%"></i><i class="score-mark" style="left:18.75%"></i><i class="score-mark" style="left:34.375%"></i><i class="score-mark" style="left:50%"></i><i class="score-mark" style="left:65.625%"></i><i class="score-mark" style="left:81.25%"></i><i class="score-mark" style="left:96.875%"></i><i class="score-bar" style="width:23.83156%"></i></div>
+<div class="score-result"><b>2.88×</b> NanoVDB</div></li>
+</ul>
+<p class="score-note score-scope">Tomography compares the requested transmission image. Warp sums along each ray, while fVDB returns intervals for the projection. The signed-field control adds the study’s parity pass to NanoVDB’s unsigned builder.</p>
+</section>
+<aside class="threeway"><h3>One dilation, three implementations</h3><p>Growing the Bunny mask by one voxel with 26 neighbors produced the same 2,376,799 active voxels in every case. <strong>fVDB 1.22 ms</strong> · Warp leaf hash 1.40 ms · Warp tree 2.20 ms · standalone NanoVDB <code>DilateGrid</code> 3.04 ms. <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/morphology.csv">Timings</a></p></aside>
+<section class="score-total" aria-labelledby="score-counts">
+<h3 id="score-counts">Across all 121 comparisons, Warp led in 61</h3>
+<table class="score-counts"><thead><tr><th scope="col">Workload family</th><th scope="col" class="score-share">Share of outcomes</th><th scope="col" class="score-whead">Warp</th><th scope="col" class="score-nhead">Within 5%</th><th scope="col" class="score-chead">Native</th></tr></thead><tbody>
+<tr><th scope="row">Application pipelines</th><td class="score-share"><div class="score-stack" aria-hidden="true"><i class="score-seg-warp" style="left:0.000000%;width:56.521739%"></i><i class="score-seg-near" style="left:56.521739%;width:8.695652%"></i><i class="score-seg-native" style="left:65.217391%;width:34.782609%"></i></div></td><td>13</td><td>2</td><td>8</td></tr>
+<tr><th scope="row">Topology and coordinates</th><td class="score-share"><div class="score-stack" aria-hidden="true"><i class="score-seg-warp" style="left:0.000000%;width:75.000000%"></i><i class="score-seg-native" style="left:75.000000%;width:25.000000%"></i></div></td><td>33</td><td>0</td><td>11</td></tr>
+<tr><th scope="row">Fields, features and rays</th><td class="score-share"><div class="score-stack" aria-hidden="true"><i class="score-seg-warp" style="left:0.000000%;width:27.777778%"></i><i class="score-seg-near" style="left:27.777778%;width:3.703704%"></i><i class="score-seg-native" style="left:31.481481%;width:68.518519%"></i></div></td><td>15</td><td>2</td><td>37</td></tr>
+<tr class="score-grand"><th scope="row">All comparisons</th><td class="score-share"><div class="score-stack" aria-hidden="true"><i class="score-seg-warp" style="left:0.000000%;width:50.413223%"></i><i class="score-seg-near" style="left:50.413223%;width:3.305785%"></i><i class="score-seg-native" style="left:53.719008%;width:46.280992%"></i></div></td><td>61</td><td>4</td><td>56</td></tr>
+</tbody></table>
+<p class="score-note score-counts-note">Of the 56 control wins, 33 used standalone NanoVDB, 20 used fVDB, and 3 used NanoVDB lookup from Warp. Each of 23 application pipelines counts once. Each of 49 utilities counts twice, once per Warp layout. “Within 5%” means the Warp time was 95–105% of its control time.</p>
+<p class="score-links"><a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html#total">Full scorecard</a><a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html#methods">Native controls and timing boundaries</a><a href="https://blackencino.github.io/fvdb-examples/warp-spvol/total-scorecard.csv">All 121 ratios (CSV)</a></p>
+</section></div>
+<p class="environment">Measured on one RTX PRO 6000 Blackwell Max-Q with Warp 1.20.0 and fVDB 0.7.0. The standalone NanoVDB field builders use 32.11. The marching-cubes control uses the 32.8 index-grid accessor bundled with Warp. All timings start with resident inputs.</p>
+<details class="mesh-detail webonly"><summary>Why does the full study also show a faster “certified” Warp tree?</summary>
+<p>“Certified” describes a distance calculation tested in the study. The tree layout stays the same. When an error bound guarantees the same activity decision and rounded float32 distance, the kernel takes the cheaper result. Otherwise it computes the distance in double precision. On 16 fixtures the optimization sped up the Warp tree by 1.91–2.62× and beat the NanoVDB default-math build in 7. The comparison above uses the packaged builder. <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/utility-review.pdf#page=4">Experiment, p. 4</a></p></details>
+</section>
+</main>
+<footer class="bottom"><div class="wrap"><p>Resident sparse volumes in Warp · R11 · 2026-12-07 22:29 UTC</p><nav aria-label="Full report and downloads"><a href="brief.pdf">Two-page PDF</a><a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html">Full illustrated study</a><a href="https://blackencino.github.io/fvdb-examples/warp-spvol/utility-review.pdf">Full PDF · 51 pages</a></nav></div></footer>
+<noscript><div class="wrap archive-links">Full study sections <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html#morphology">Morphology</a> · <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html#mask-method">Leaf masks</a> · <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html#total">Scorecard</a> · <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html#methods">Methods</a> · <a href="https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html#listing">Code</a></div></noscript>
+</body>
+</html>

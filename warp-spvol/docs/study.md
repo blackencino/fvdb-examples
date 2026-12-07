@@ -2,7 +2,7 @@
 
 The measured workloads start with resident arrays in voxel coordinates. The independent package ships deterministic synthetic fixtures. Detailed scans are optional. This checkout has no dependency on a study checkout, compiled fVDB extension, PyTorch, or hosted dataset to run its default tests.
 
-The online report identifies the comparator and revision for each workload. Its fVDB baseline is 0.7.0. [Read the report and total scorecard](https://blackencino.github.io/fvdb-examples/warp-spvol/)
+The R11 brief compares the measured wins and shows a mesh-to-field round trip. Open `comparison/index.html` locally or read the two-page PDF. The full R10 study gives the timing boundaries, methods, and Python listings. [Brief (PDF)](comparison/brief.pdf) · [Online scorecard](https://blackencino.github.io/fvdb-examples/warp-spvol/#wins) · [Full study](https://blackencino.github.io/fvdb-examples/warp-spvol/full-report.html)
 
 | Question | Evidence in this repository |
 | --- | --- |
