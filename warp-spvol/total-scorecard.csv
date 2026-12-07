@@ -1,0 +1,122 @@
+family,layout,name,baseline,ratio,category
+Application pipelines,Primary,Index 20.18M shuffled voxels,F,2.5955321973645886,Native
+Application pipelines,Primary,Build an unsigned field on an open Bunny,N,0.22079089382380165,Warp
+Application pipelines,Primary,Build a signed field on a closed Armadillo,N,0.1404849191835291,Warp
+Application pipelines,Primary,Voxelize 1.026B Hairball sites,N,8.670436707422327,Native
+Application pipelines,Primary,Voxelize 9.88B Hairball sites,N,12.763886389522092,Native
+Application pipelines,Primary,Extract 3.32M oriented triangles,W,0.9680102996901842,Within 5%
+Application pipelines,Primary,Open the Armadillo solid,W,0.4614433130529943,Warp
+Application pipelines,Primary,Close the Armadillo solid,W,0.4746009532166211,Warp
+Application pipelines,Primary,Evaluate three Boolean fields,W,0.6911698651137538,Warp
+Application pipelines,Primary,Track a detailed moving surface,W,0.9999370078384505,Within 5%
+Application pipelines,Primary,Track a moving torus,W,1.0737374984277526,Native
+Application pipelines,Primary,Redistance the moving torus,W,0.617537025633565,Warp
+Application pipelines,Primary,Find first hits across long gaps,F,0.6639307126329473,Warp
+Application pipelines,Primary,Integrate all occupied ray lengths,F,0.19029187924333021,Warp
+Application pipelines,Primary,Render live signed depth,N,0.27286322695916654,Warp
+Application pipelines,Primary,Render smoke transmission,N,0.37537138746653387,Warp
+Application pipelines,Primary,Project a tomographic training batch,F,0.11622985253717803,Warp
+Application pipelines,Primary,Trilinearly sample indexed features,W,0.8355914081085718,Warp
+Application pipelines,Primary,Shade a value and gradient atlas,W,1.6559946841799305,Native
+Application pipelines,Primary,Differentiate a two-field material,W,1.1834084349791787,Native
+Application pipelines,Primary,Query distant background in the ISS,N,5.0069285488637405,Native
+Application pipelines,Primary,Redistance and smooth 0.83M Dragon sites,F,1.2865456608338623,Native
+Application pipelines,Primary,Redistance and smooth 13.89M Dragon sites,F,0.8563768596342606,Warp
+Topology and coordinates,Tree,Closed mesh → SDF,Ntag*,2.562069130057396,Native
+Topology and coordinates,Tree,Triangle mesh → UDF,Ntag,2.5545365640607605,Native
+Topology and coordinates,Tree,Box intersects occupancy,F,0.3785085852968242,Warp
+Topology and coordinates,Tree,Box fully contained,F,0.3883437954929557,Warp
+Topology and coordinates,Tree,Build point grid and ID ranges,Ntag,1.1141854205079038,Native
+Topology and coordinates,Tree,Inverse rank · on demand,Ntag,1.6494670101539524,Native
+Topology and coordinates,Tree,Inverse rank · retained addresses,Ntag,0.6346339926875237,Warp
+Topology and coordinates,Tree,"Activity dilation · 6 neighbors, r=1",Npin,0.6908419511283854,Warp
+Topology and coordinates,Tree,"Activity dilation · 6 neighbors, r=2",Npin,0.6868114230069338,Warp
+Topology and coordinates,Tree,"Activity dilation · 26 neighbors, r=1",Npin,0.7265840223660374,Warp
+Topology and coordinates,Tree,"Activity dilation · 26 neighbors, r=2",Npin,0.7340183504409246,Warp
+Topology and coordinates,Tree,Morton spatial keys · XYZ,F,3.891876003311493,Native
+Topology and coordinates,Tree,Hilbert spatial keys · XYZ,F,3.936350184945746,Native
+Topology and coordinates,Tree,Coordinate-list inverse map,F,0.7912670702195466,Warp
+Topology and coordinates,Tree,Coordinate-list feature assignment,F,0.3707901092113421,Warp
+Topology and coordinates,Tree,Dyadic coarsen · mask,Ntag,0.5897988718223262,Warp
+Topology and coordinates,Tree,Dyadic refine · mask,Ntag,0.5441126994294971,Warp
+Topology and coordinates,Tree,Rank-selected prune · mask,Ntag,0.5149076626781046,Warp
+Topology and coordinates,Tree,Box from masked dense input,F,0.8882248921701067,Warp
+Topology and coordinates,Tree,Dyadic coarsen · full blocks,Ntag,0.4222280563246419,Warp
+Topology and coordinates,Tree,Dyadic refine · full blocks,Ntag,0.25763857225256037,Warp
+Topology and coordinates,Tree,Face-connected components,Npin,0.7213847991074649,Warp
+Topology and coordinates,Leaf hash,Closed mesh → SDF,Ntag*,2.548163402235657,Native
+Topology and coordinates,Leaf hash,Triangle mesh → UDF,Ntag,2.5199662068081583,Native
+Topology and coordinates,Leaf hash,Box intersects occupancy,F,0.345980344870194,Warp
+Topology and coordinates,Leaf hash,Box fully contained,F,0.36591050280973114,Warp
+Topology and coordinates,Leaf hash,Build point grid and ID ranges,Ntag,0.7249767565321293,Warp
+Topology and coordinates,Leaf hash,Inverse rank · on demand,Ntag,1.7151099293354615,Native
+Topology and coordinates,Leaf hash,Inverse rank · retained addresses,Ntag,0.5763762765634727,Warp
+Topology and coordinates,Leaf hash,"Activity dilation · 6 neighbors, r=1",Npin,0.41770337432798876,Warp
+Topology and coordinates,Leaf hash,"Activity dilation · 6 neighbors, r=2",Npin,0.4179033945935957,Warp
+Topology and coordinates,Leaf hash,"Activity dilation · 26 neighbors, r=1",Npin,0.4628595512992624,Warp
+Topology and coordinates,Leaf hash,"Activity dilation · 26 neighbors, r=2",Npin,0.47490714169668813,Warp
+Topology and coordinates,Leaf hash,Morton spatial keys · XYZ,F,3.909643810421688,Native
+Topology and coordinates,Leaf hash,Hilbert spatial keys · XYZ,F,3.8754969347938935,Native
+Topology and coordinates,Leaf hash,Coordinate-list inverse map,F,0.8222660447337972,Warp
+Topology and coordinates,Leaf hash,Coordinate-list feature assignment,F,0.3637079721579126,Warp
+Topology and coordinates,Leaf hash,Dyadic coarsen · mask,Ntag,0.3304033956189073,Warp
+Topology and coordinates,Leaf hash,Dyadic refine · mask,Ntag,0.2999896563820359,Warp
+Topology and coordinates,Leaf hash,Rank-selected prune · mask,Ntag,0.25685552915407417,Warp
+Topology and coordinates,Leaf hash,Box from masked dense input,F,0.5506122762122256,Warp
+Topology and coordinates,Leaf hash,Dyadic coarsen · full blocks,Ntag,0.1947808786763562,Warp
+Topology and coordinates,Leaf hash,Dyadic refine · full blocks,Ntag,0.08376705361594404,Warp
+Topology and coordinates,Leaf hash,Face-connected components,Npin,0.7043093100156648,Warp
+"Fields, features and rays",Tree,Value sampling · nearest,Ntag,2.182643918029641,Native
+"Fields, features and rays",Tree,Value sampling · linear,Ntag,1.1134761655861138,Native
+"Fields, features and rays",Tree,Value sampling · quadratic,Ntag,6.954403758667642,Native
+"Fields, features and rays",Tree,Value sampling · cubic,Ntag,2.8783059588614694,Native
+"Fields, features and rays",Tree,Seven-point field stencil,Ntag,1.3209908303294005,Native
+"Fields, features and rays",Tree,Curvatures · double control,Ntag,2.383645967880444,Native
+"Fields, features and rays",Tree,Ray traversal + fixed sampling,F,2.245972376699334,Native
+"Fields, features and rays",Tree,Ray traversal + cone sampling,F,1.947761025712241,Native
+"Fields, features and rays",Tree,Nearest active feature,F,0.27219077469189196,Warp
+"Fields, features and rays",Tree,Features + spatial Jacobian · linear,F,0.619252823977941,Warp
+"Fields, features and rays",Tree,Features + spatial Jacobian · Bézier,F,0.49740815856004095,Warp
+"Fields, features and rays",Tree,Overlapping mean pooling,F,0.8100492080578194,Warp
+"Fields, features and rays",Tree,Overlapping max pooling,F,0.8285664578983996,Warp
+"Fields, features and rays",Tree,Affine value + normal · shared corners,Ntag,0.9727186805886341,Within 5%
+"Fields, features and rays",Tree,Value + gradient · public sampler,Ntag,1.289234634558244,Native
+"Fields, features and rays",Tree,Mixed tiles · trilinear value + gradient,Ntag,3.1096942668943486,Native
+"Fields, features and rays",Tree,Value + gradient · float32 local,Ntag,0.831210249074219,Warp
+"Fields, features and rays",Tree,First occupied voxel · fixed output,F,1.21219088484328,Native
+"Fields, features and rays",Tree,Material radiograph · hierarchy,Ntag,2.176773548714669,Native
+"Fields, features and rays",Tree,Sampled crossings · three levels,Ntag,1.3927069304123163,Native
+"Fields, features and rays",Tree,External tensor · sample + adjoints,F+T,0.4900438372947321,Warp
+"Fields, features and rays",Tree,Ray image + camera/material gradient,F+T,0.5855982582121979,Warp
+"Fields, features and rays",Tree,Midpoint bins · constant step,F,2.5037140306219796,Native
+"Fields, features and rays",Tree,Midpoint bins · cone step,F,2.5171561558640874,Native
+"Fields, features and rays",Tree,WENO5 slopes + Godunov norm,Ntag,1.021975807723613,Within 5%
+"Fields, features and rays",Tree,Uniform dual contour,F,1.3270696972979934,Native
+"Fields, features and rays",Tree,Subcell redistance and smooth,F,1.805974990031229,Native
+"Fields, features and rays",Leaf hash,Value sampling · nearest,Ntag,2.2315256087909923,Native
+"Fields, features and rays",Leaf hash,Value sampling · linear,Ntag,1.4740044167543727,Native
+"Fields, features and rays",Leaf hash,Value sampling · quadratic,Ntag,7.649165844998597,Native
+"Fields, features and rays",Leaf hash,Value sampling · cubic,Ntag,3.7476737531081294,Native
+"Fields, features and rays",Leaf hash,Seven-point field stencil,Ntag,1.3398737651210548,Native
+"Fields, features and rays",Leaf hash,Curvatures · double control,Ntag,2.524152272412711,Native
+"Fields, features and rays",Leaf hash,Ray traversal + fixed sampling,F,2.142360441341785,Native
+"Fields, features and rays",Leaf hash,Ray traversal + cone sampling,F,1.9385694149467303,Native
+"Fields, features and rays",Leaf hash,Nearest active feature,F,0.2680564921120897,Warp
+"Fields, features and rays",Leaf hash,Features + spatial Jacobian · linear,F,0.6231363768807079,Warp
+"Fields, features and rays",Leaf hash,Features + spatial Jacobian · Bézier,F,0.4764319106013589,Warp
+"Fields, features and rays",Leaf hash,Overlapping mean pooling,F,0.8148546824542519,Warp
+"Fields, features and rays",Leaf hash,Overlapping max pooling,F,0.8456854558107167,Warp
+"Fields, features and rays",Leaf hash,Affine value + normal · shared corners,Ntag,1.5190660794208026,Native
+"Fields, features and rays",Leaf hash,Value + gradient · public sampler,Ntag,1.6012812674895813,Native
+"Fields, features and rays",Leaf hash,Mixed tiles · trilinear value + gradient,Ntag,2.7343477132596306,Native
+"Fields, features and rays",Leaf hash,Value + gradient · float32 local,Ntag,1.5022281713124637,Native
+"Fields, features and rays",Leaf hash,First occupied voxel · fixed output,F,1.3576494733034985,Native
+"Fields, features and rays",Leaf hash,Material radiograph · hierarchy,Ntag,2.1998854429224663,Native
+"Fields, features and rays",Leaf hash,Sampled crossings · three levels,Ntag,1.509242408030516,Native
+"Fields, features and rays",Leaf hash,External tensor · sample + adjoints,F+T,0.4707378419620377,Warp
+"Fields, features and rays",Leaf hash,Ray image + camera/material gradient,F+T,0.5814685976555075,Warp
+"Fields, features and rays",Leaf hash,Midpoint bins · constant step,F,2.5799700816008104,Native
+"Fields, features and rays",Leaf hash,Midpoint bins · cone step,F,2.5235013280062164,Native
+"Fields, features and rays",Leaf hash,WENO5 slopes + Godunov norm,Ntag,1.0688078151083884,Native
+"Fields, features and rays",Leaf hash,Uniform dual contour,F,1.3479052973529209,Native
+"Fields, features and rays",Leaf hash,Subcell redistance and smooth,F,1.8049625202742976,Native

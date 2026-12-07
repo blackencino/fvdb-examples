@@ -1,13 +1,19 @@
 {
-  "title": "Resident sparse volumes in Warp \u00b7 R9 \u00b7 d8374d0cce \u00b7 2026-12-04 13:31 UTC",
-  "git": "d8374d0cce42511b77a0dc31c18232914ffb60e1",
-  "utc": "2026-12-04 13:31 UTC",
-  "sheets": 53,
-  "scorecard_rows": 49,
-  "speed_rows_with_warp_lead": 25,
-  "posed_cases": 240,
-  "ranks_verified": [
-    "hash",
-    "tree"
-  ]
+  "title": "Resident sparse volumes in Warp \u00b7 fVDB 0.7.0 \u00b7 R10 \u00b7 7fe7582c92 \u00b7 2026-12-07 01:26 UTC",
+  "revision": "R10",
+  "git": "7fe7582c9241db0b8ff675f146855a6d7262ad0b",
+  "examples_git": "d0ba7c7e62e75e1136a495c79fe8ee066e29ff82",
+  "utc": "2026-12-07 01:26 UTC",
+  "sheets": 51,
+  "fvdb": "0.7.0",
+  "fvdb_git": "540a8d83b8685bf9827779d72a33a361767b5ed5",
+  "morphology_cases": 60,
+  "utility_rows": 49,
+  "speed_rows_with_warp_lead": 26,
+  "scored_comparisons": 121,
+  "counts": {
+    "Native": 56,
+    "Warp": 61,
+    "Within 5%": 4
+  }
 }
